@@ -1,0 +1,2 @@
+document.querySelectorAll('.fade-up').forEach((el)=>new IntersectionObserver(([e],o)=>{if(e.isIntersecting){el.classList.add('in');o.disconnect()}},{threshold:.15}).observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{let end=+el.dataset.count,cur=0,step=Math.max(1,Math.ceil(end/70));let run=()=>{cur=Math.min(end,cur+step);el.textContent=cur+(el.dataset.suffix||'');if(cur<end)requestAnimationFrame(run)};new IntersectionObserver(([e],o)=>{if(e.isIntersecting){run();o.disconnect()}}).observe(el)});
